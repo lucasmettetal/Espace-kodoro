@@ -1,14 +1,5 @@
 import { useState } from 'react';
 
-const lobbyFeatures = [
-  { emoji: '🎮', text: 'Consoles & freeplay' },
-  { emoji: '🕹️', text: 'Rétro gaming' },
-  { emoji: '👥', text: 'Multi & co-op' },
-  { emoji: '💻', text: 'PC / LAN selon le matériel' },
-  { emoji: '🎒', text: 'Tu peux venir seul' },
-  { emoji: '🏆', text: 'Petit tournoi possible' },
-];
-
 const otherCards = [
   {
     emoji: '🧘',
@@ -95,89 +86,6 @@ export function ActivitiesHighlight() {
           >
             Voir toutes les activités →
           </a>
-        </div>
-
-        {/* Carte Le Lobby — pleine largeur */}
-        <div style={{
-          background: 'linear-gradient(135deg, #1a0808 0%, #2e1010 60%, #1f0d0d 100%)',
-          border: '1px solid rgba(201,167,0,0.25)',
-          marginBottom: '1.5rem',
-          overflow: 'hidden',
-          position: 'relative',
-        }}>
-          {/* Halo déco */}
-          <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(circle at 80% 50%, rgba(201,167,0,0.07) 0%, transparent 55%)', pointerEvents: 'none' }} />
-
-          <div style={{ position: 'relative', zIndex: 1, padding: 'clamp(2rem, 4vw, 3rem) clamp(1.5rem, 4vw, 3rem)', display: 'grid', gap: '2rem', alignItems: 'start' }} className="grid-cols-1 lg:grid-cols-[1fr_auto]">
-
-            {/* Contenu principal */}
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.25rem', flexWrap: 'wrap' }}>
-                <span style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.58rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: '#C9A700', border: '1px solid rgba(201,167,0,0.35)', padding: '0.2rem 0.55rem' }}>
-                  Soirée régulière
-                </span>
-                <span style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.58rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(201,167,0,0.55)' }}>
-                  Un vendredi sur deux · 20h – 23h
-                </span>
-              </div>
-
-              <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)', fontWeight: 700, color: '#F4EFE4', margin: '0 0 0.5rem', letterSpacing: '-0.01em' }}>
-                🎮 Le Lobby
-              </h3>
-              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 'clamp(0.9rem, 1.5vw, 1rem)', lineHeight: 1.75, color: 'rgba(244,239,228,0.65)', margin: '0 0 1.75rem', maxWidth: 560 }}>
-                Un rendez-vous gaming bi-mensuel à Caussade — consoles, rétro, multi et PC/LAN.
-                Ouverts à tous, même si tu ne joues que rarement.
-                <strong style={{ color: '#C9A700' }}> La première soirée est offerte.</strong>
-              </p>
-
-              {/* Fonctionnalités */}
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '2rem' }}>
-                {lobbyFeatures.map(f => (
-                  <span key={f.text} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', background: 'rgba(201,167,0,0.08)', border: '1px solid rgba(201,167,0,0.18)', padding: '0.3rem 0.75rem', fontFamily: "'DM Sans', sans-serif", fontSize: '0.8rem', color: 'rgba(244,239,228,0.75)' }}>
-                    <span>{f.emoji}</span> {f.text}
-                  </span>
-                ))}
-              </div>
-
-              {/* CTAs */}
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'center' }}>
-                <a
-                  href="/reservation-gaming"
-                  style={{ display: 'inline-block', background: '#C9A700', color: '#160d0d', fontFamily: "'DM Sans', sans-serif", fontSize: '0.85rem', fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', textDecoration: 'none', padding: '0.75rem 1.75rem', transition: 'background 0.18s' }}
-                  onMouseEnter={e => (e.currentTarget.style.background = '#D4B930')}
-                  onMouseLeave={e => (e.currentTarget.style.background = '#C9A700')}
-                >
-                  Réserver ma place
-                </a>
-                <a
-                  href="/pass-gaming"
-                  style={{ display: 'inline-block', border: '1px solid rgba(201,167,0,0.5)', color: '#C9A700', fontFamily: "'DM Sans', sans-serif", fontSize: '0.85rem', fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase', textDecoration: 'none', padding: '0.75rem 1.75rem', transition: 'border-color 0.18s, background 0.18s' }}
-                  onMouseEnter={e => { e.currentTarget.style.background = 'rgba(201,167,0,0.1)'; e.currentTarget.style.borderColor = '#C9A700'; }}
-                  onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.borderColor = 'rgba(201,167,0,0.5)'; }}
-                >
-                  Pass trimestre — 20 €
-                </a>
-                <a
-                  href="/gaming"
-                  style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.8rem', color: 'rgba(244,239,228,0.45)', textDecoration: 'none', letterSpacing: '0.04em', transition: 'color 0.15s' }}
-                  onMouseEnter={e => (e.currentTarget.style.color = 'rgba(244,239,228,0.8)')}
-                  onMouseLeave={e => (e.currentTarget.style.color = 'rgba(244,239,228,0.45)')}
-                >
-                  En savoir plus →
-                </a>
-              </div>
-            </div>
-
-            {/* Logo Le Lobby */}
-            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', alignSelf: 'center' }}>
-              <img
-                src="/gaming.jpg"
-                alt="Le Lobby"
-                style={{ width: 'clamp(140px, 18vw, 220px)', height: 'clamp(140px, 18vw, 220px)', objectFit: 'contain', borderRadius: '50%', display: 'block' }}
-              />
-            </div>
-
-          </div>
         </div>
 
         {/* Yoga + Autres — 2 colonnes */}

@@ -37,23 +37,30 @@ export function Events() {
   const [events, setEvents] = useState<Event[]>([]);
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
   const [fromD1, setFromD1] = useState(false);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
+    // Les soirées gaming (Le Lobby) ne sont plus affichées sur l'accueil :
+    // elles restent sur /gaming.
+    const withoutGaming = (list: Event[]) => list.filter(e => e.type?.toLowerCase() !== 'gaming');
+
     // Essaie l'API D1 d'abord, sinon fallback JSON
     fetch('/api/events')
       .then(r => r.ok ? r.json() : Promise.reject())
       .then(data => {
-        if (Array.isArray(data) && data.length > 0) {
-          setEvents(data);
+        const list = Array.isArray(data) ? withoutGaming(data) : [];
+        if (list.length > 0) {
+          setEvents(list);
           setFromD1(true);
         } else return Promise.reject();
       })
       .catch(() =>
         fetch('/content/events.json')
           .then(r => r.json())
-          .then(data => { setEvents(data.events ?? []); setFromD1(false); })
+          .then(data => { setEvents(withoutGaming(data.events ?? [])); setFromD1(false); })
           .catch(() => setEvents([]))
-      );
+      )
+      .finally(() => setLoaded(true));
   }, []);
 
   return (
@@ -108,6 +115,12 @@ export function Events() {
             Nous contacter →
           </a>
         </div>
+
+        {loaded && events.length === 0 && (
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '1rem', lineHeight: 1.75, color: '#6B5D52', margin: 0 }}>
+            Pas de rendez-vous programmé pour le moment — les prochaines dates seront annoncées ici.
+          </p>
+        )}
 
         {/* Event list */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
